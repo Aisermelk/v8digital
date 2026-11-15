@@ -316,6 +316,7 @@
       // salva cópia do lead no painel (não bloqueia o envio ao Formspree)
       fetch(`${API_URL}/api/public/leads/${encodeURIComponent(projectId)}`, {
         method: "POST",
+        keepalive: true,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: data.name || data.nome || "",
