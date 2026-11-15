@@ -321,6 +321,7 @@
         body: JSON.stringify({
           name: data.name || data.nome || "",
           email: data.email || "",
+          phone: data.phone || data.whatsapp || data.telefone || "",
           message: data.message || data.mensagem || "",
         }),
       }).catch(() => {});
