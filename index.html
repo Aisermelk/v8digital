@@ -18,7 +18,20 @@
 <link rel="stylesheet" href="css/gypsy.css">
 </head>
 <body><a class="skip-link" href="#inicio">Ir para o conteúdo</a>
-<header><div class="wrap nav"><a class="brand" href="#inicio"><img src="assets/logo/gypsy-champagne.png" alt="Gypsy Digital" width="448" height="201"></a><nav aria-label="Menu principal"><a href="#resultados">Resultados</a><a href="#planos">Planos</a><a href="#contato">Contato</a></nav></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#inicio"><img src="assets/logo/gypsy-champagne.png" alt="Gypsy Digital" width="448" height="201"></a>
+    <nav aria-label="Menu principal">
+      <a href="#resultados">Resultados</a>
+      <a href="#planos">Planos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="icon-link nav-instagram" data-v8="social.instagram" aria-label="Instagram da Gypsy Digital" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/>
+      </svg></a>
+  </div>
 </header>
 <main id="inicio">
 <section class="hero"><div class="wrap hero-grid"><div><h1>Gestão de tráfego pago para <em>atrair mais clientes.</em></h1><p class="lead">Anuncie no Google, Instagram e Facebook com estratégia, acompanhamento profissional e investimento transparente.</p><div class="hero-price">A partir de <strong>R$ 400</strong>/mês</div><div class="actions"><a class="btn" href="#contato">Solicitar análise gratuita</a><a class="btn secondary" data-v8="contact.whatsapp" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a></div><p class="muted">Sem fidelidade · Pix ou cartão · <a href="#processo">Início em até 48 horas</a></p></div><div class="hero-panel" aria-label="Plataformas de anúncios">
@@ -44,7 +57,7 @@
               <li>Monitoramento e otimização</li>
               <li>Relatórios semanais</li>
           </ul>
-          <a class="btn secondary" href="#contato" data-plan="Meta Ads — R$ 400/mês" aria-label="Quero contratar Meta Ads">Quero este plano</a>
+          <a class="btn secondary" href="#contato" aria-label="Quero contratar Meta Ads">Quero este plano</a>
         </article>
         <article class="panel plan">
           
@@ -59,7 +72,7 @@
               <li>Mínimo de 4 criativos estáticos mensais, quando aplicável</li>
               <li>Relatórios semanais</li>
           </ul>
-          <a class="btn secondary" href="#contato" data-plan="Google Ads — R$ 400/mês" aria-label="Quero contratar Google Ads">Quero este plano</a>
+          <a class="btn secondary" href="#contato" aria-label="Quero contratar Google Ads">Quero este plano</a>
         </article>
         <article class="panel plan featured">
           <p class="tag">Melhor custo-benefício</p>
@@ -74,7 +87,7 @@
               <li>Monitoramento e otimização</li>
               <li>Relatórios semanais</li>
           </ul>
-          <a class="btn" href="#contato" data-plan="Meta Ads + Google Ads — R$ 600/mês" aria-label="Quero contratar Meta Ads + Google Ads">Quero este plano</a>
+          <a class="btn" href="#contato" aria-label="Quero contratar Meta Ads + Google Ads">Quero este plano</a>
         </article>
       </div><p class="muted">Contratação mensal recorrente, sem fidelidade e com cancelamento a qualquer momento. Pagamento via Pix ou cartão de crédito.</p>
 </section>
@@ -113,106 +126,13 @@
     </section>
 <section class="section wrap" id="faq"><p class="eyebrow">DÚVIDAS FREQUENTES</p><h2>Antes de contratar.</h2><details><summary>O valor inclui a verba dos anúncios?</summary><p>Não. A mensalidade cobre a gestão. O investimento em mídia é separado e definido de acordo com seu objetivo.</p></details><details><summary>Existe fidelidade?</summary><p>Não. A contratação é mensal recorrente e pode ser cancelada a qualquer momento.</p></details><details><summary>Quando começa o trabalho?</summary><p>Em até 48 horas após a confirmação do pagamento e o recebimento dos acessos e materiais necessários. A veiculação depende da análise das plataformas.</p></details><details><summary>Como acompanho os resultados?</summary><p>Você recebe relatórios semanais e conta com suporte todos os dias, das 10h às 20h.</p></details><details><summary>Há garantia de vendas?</summary><p>Não. Resultados variam conforme oferta, mercado, orçamento e atendimento comercial. Trabalhamos com acompanhamento e otimização.</p></details>
 </section>
-<section class="section wrap contact" id="contato"><div><p class="eyebrow">VAMOS CONVERSAR</p><h2>Solicite sua análise gratuita.</h2><p>Conte sobre seu negócio e descubra qual estratégia faz mais sentido para você.</p><a class="btn" data-v8="contact.whatsapp" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp</a><p class="muted">Atendimento diário das 10h às 20h.</p></div><form
-          class="contact-form"
-          id="contact-form"
-          data-v8-form
-          method="POST"
-        >
-
-          <input
-            type="hidden"
-            name="_subject"
-            value="Novo contato — Gypsy Digital"
-          >
-
-          <input
-            type="hidden"
-            name="_next"
-            value="https://v8digital.pages.dev/obrigado.html"
-          >
-
-
-          <label for="nome">
-            Nome
-          </label>
-
-          <input
-            id="nome"
-            name="nome"
-            type="text"
-            placeholder="Seu nome"
-            autocomplete="name"
-            required
-          >
-
-
-          <label for="whatsapp">
-            WhatsApp
-          </label>
-
-          <input
-            id="whatsapp"
-            name="whatsapp"
-            type="tel"
-            placeholder="(00) 00000-0000"
-            autocomplete="tel"
-            required
-          >
-
-
-          <label for="email">
-            E-mail
-          </label>
-
-          <input
-            id="email"
-            name="email"
-            type="email"
-            placeholder="seu@email.com"
-            autocomplete="email"
-            required
-          >
-
-
-          <label for="servico">
-            O que você precisa?
-          </label>
-
-          <select
-            id="servico"
-            name="servico"
-            required
-          >
-
-            <option value="">Selecione um plano</option><option>Meta Ads — R$ 400/mês</option><option>Google Ads — R$ 400/mês</option><option>Meta Ads + Google Ads — R$ 600/mês</option><option>Quero orientação</option></select>
-
-
-          <label for="mensagem">
-            Conte sobre seu negócio <small>(opcional)</small>
-          </label>
-
-          <textarea
-            id="mensagem"
-            name="mensagem"
-            rows="3"
-            placeholder="Qual é o seu negócio e objetivo?"
-          ></textarea>
-
-
-          <button
-            type="submit"
-            class="btn btn-primary"
-          >
-            Solicitar análise gratuita
-          </button>
-
-
-          <small>
-            Seus dados serão utilizados para responder à sua solicitação. Consulte nossa <a href="privacidade.html">página de privacidade</a>.
-          </small>
-
-        <p role="status" aria-live="polite"></p></form>
+<section class="section wrap contact" id="contato">
+  <div class="panel contact-panel">
+    <h2>Solicite sua análise gratuita.</h2>
+    <p>Conte sobre seu negócio pelo WhatsApp para avaliarmos a estratégia de anúncios mais adequada.</p>
+    <a class="btn" data-v8="contact.whatsapp" target="_blank" rel="noopener noreferrer">Conversar pelo WhatsApp</a>
+    <p class="muted contact-hours">Atendimento todos os dias, das 10h às 20h.</p>
+  </div>
 </section>
 </main>
 <footer><div class="wrap footer"><a class="brand" href="#inicio"><img src="assets/logo/gypsy-champagne.png" alt="Gypsy Digital" width="448" height="201"></a><p>© 2026 Gypsy Digital · Gestão de tráfego pago</p><div class="footer-links">
@@ -225,7 +145,10 @@
       <a href="privacidade.html">Privacidade</a>
     </div></div>
 </footer>
+<a class="icon-link whatsapp-float" data-v8="contact.whatsapp" aria-label="Falar pelo WhatsApp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2 22l5.4-1.4A9.8 9.8 0 1 0 12 2Zm0 17.9a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-3.2.9.9-3.1-.2-.3A8.1 8.1 0 1 1 12 19.9Zm4.5-6c-.2-.1-1.4-.7-1.6-.8-.2 0-.4-.1-.5.1l-.8 1c-.1.1-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.2 0-.3.1-.5l.6-.7c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.1 1.6 2.5 3.9 3.5 1.5.6 2.1.7 2.8.6.4-.1 1.4-.6 1.6-1.2s.2-1 .1-1.1c0-.1-.2-.2-.4-.3Z"/>
+    </svg></a>
 <script src="js/v8-loader.js" data-project-id="53eaf1a2-a2f6-4ad0-8817-95f3ee8e1e1b" data-api-url="https://v8adminuniversal.aisermelk.workers.dev"></script>
-<script src="js/gypsy.js"></script>
+
 </body>
 </html>

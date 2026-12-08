@@ -12,7 +12,7 @@ header{border-bottom:1px solid var(--line)}
 .nav nav{display:flex;gap:20px;flex-wrap:wrap}
 .nav nav a{text-decoration:none;font-size:14px}
 .hero{padding:85px 0;background:var(--bg)}
-.hero-grid,.contact{display:grid;grid-template-columns:1.35fr 1fr;gap:42px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:42px;align-items:center}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--gold);margin:0 0 16px}
 h1,h2,h3{line-height:1.15;margin:0 0 18px}
 h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.055em}
@@ -57,14 +57,11 @@ p{margin:0 0 18px}
 details{border-bottom:1px solid var(--line);padding:18px 0}
 summary{cursor:pointer;font-weight:650}
 details p{margin-top:14px}
-.contact-form{display:grid;gap:9px;background:var(--panel);border:1px solid var(--line);padding:24px;border-radius:18px}
-.contact-form input,.contact-form select,.contact-form textarea{width:100%;min-width:0;border:1px solid #555;border-radius:8px;background:#111;color:var(--text);padding:12px;font:inherit}
-.contact-form small{color:var(--muted)}
 footer{border-top:1px solid var(--line)}
 footer p{margin:0;font-size:14px}
 .simple{max-width:700px;margin:70px auto;padding:0 20px}
 .simple h1{font-size:44px}
-@media(max-width:800px){.hero-grid,.contact,.plans,.three{grid-template-columns:1fr}
+@media(max-width:800px){.hero-grid,.plans,.three{grid-template-columns:1fr}
 .hero{padding:50px 0}
 .highlights{grid-template-columns:repeat(2,1fr)}
 .two{grid-template-columns:1fr}
@@ -158,8 +155,6 @@ footer p{margin:0;font-size:14px}
 [data-v8]:not([href]) { display: none; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
-.contact-form [role="status"]:empty { margin: 0; }
-.contact-form [role="status"]:not(:empty) { color: var(--gold); margin-bottom: 0; }
 .simple h2 { font-size: 23px; margin-top: 1.5em; }
 
 @media (max-width: 800px) {
@@ -171,9 +166,83 @@ footer p{margin:0;font-size:14px}
 
 @media (max-width: 490px) {
   .nav { gap: 0 12px; }
-  .nav .brand img { width: 136px; }
   .nav nav { gap: 12px; }
   .hero h1 { font-size: clamp(34px, 9vw, 44px); }
   .hero .lead { font-size: 17px; }
-  .contact-form { padding: 18px; }
+}
+
+/* The equal side columns keep the links centered when Instagram is unavailable. */
+html { scroll-padding-top: 124px; }
+
+.site-header {
+  position: sticky;
+  top: 12px;
+  z-index: 5;
+  border: 0;
+}
+
+.site-header .nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "brand menu instagram";
+  align-items: center;
+  padding: 8px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  box-shadow: 0 8px 22px rgb(0 0 0 / 30%);
+}
+
+.site-header .brand { grid-area: brand; justify-self: start; }
+.site-header .brand img { width: clamp(100px, 13vw, 155px); }
+.site-header nav { grid-area: menu; justify-content: center; }
+.nav-instagram { grid-area: instagram; justify-self: end; }
+
+.icon-link {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--gold);
+}
+
+.icon-link:hover { border-color: var(--gold); }
+.icon-link svg { width: 22px; height: 22px; }
+.icon-link[data-v8]:not([href]) { display: none; }
+
+.contact-panel { padding: clamp(24px, 5vw, 52px); text-align: center; }
+.contact-panel .contact-hours { margin: 14px 0 0; }
+
+.whatsapp-float {
+  position: fixed;
+  z-index: 6;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  width: 58px;
+  height: 58px;
+  background: #25d366;
+  border-color: #25d366;
+  color: #101510;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 45%);
+}
+
+.whatsapp-float:hover { background: #64e696; border-color: #64e696; }
+.whatsapp-float svg { width: 30px; height: 30px; }
+body:has(.whatsapp-float[href]) { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+.skip-link { position: fixed; z-index: 7; }
+
+@media (max-width: 570px) {
+  html { scroll-padding-top: 145px; }
+  .site-header { top: 8px; }
+  .site-header .nav {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    grid-template-areas: ". brand instagram" "menu menu menu";
+    gap: 0 8px;
+    padding: 8px 12px 2px;
+  }
+  .site-header .brand { justify-self: center; }
+  .site-header .brand img { width: 118px; }
+  .site-header nav { gap: 18px; }
 }
