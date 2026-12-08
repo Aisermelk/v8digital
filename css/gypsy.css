@@ -226,20 +226,40 @@ html { scroll-padding-top: 124px; }
 .icon-link svg { width: 22px; height: 22px; }
 .icon-link[data-v8]:not([href]) { display: none; }
 
+.menu-toggle {
+  display: none;
+  grid-area: toggle;
+  justify-self: start;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.menu-toggle-close,
+.menu-toggle[aria-expanded="true"] .menu-toggle-open { display: none; }
+.menu-toggle[aria-expanded="true"] .menu-toggle-close { display: inline; }
+
 .contact-panel { padding: clamp(24px, 5vw, 52px); text-align: center; }
 .contact-panel .contact-hours { margin: 14px 0 0; }
 
 .skip-link { position: fixed; z-index: 7; }
 
 @media (max-width: 570px) {
-  html { scroll-padding-top: 145px; }
+  html { scroll-padding-top: 100px; }
   .site-header { top: 8px; }
   .site-header .nav {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "brand socials" "menu menu";
+    grid-template-columns: 44px minmax(0, 1fr) minmax(94px, auto);
+    grid-template-areas: "toggle brand socials" "menu menu menu";
     gap: 0 8px;
-    padding: 8px 12px 2px;
+    padding: 8px 12px;
   }
-  .site-header .brand img { width: 118px; }
-  .site-header nav { gap: 18px; }
+  .site-header .brand { justify-self: center; min-width: 0; }
+  .site-header .brand img { width: min(118px, 100%); }
+  .site-header nav { gap: 6px 18px; }
+  .site-header[data-menu-ready] .menu-toggle { display: inline-grid; }
+  .site-header[data-menu-ready] .menu-toggle[aria-expanded="false"] ~ nav { display: none; }
+  .site-header[data-menu-ready] .menu-toggle[aria-expanded="true"] ~ nav {
+    margin-top: 8px;
+    border-top: 1px solid var(--line);
+  }
 }
