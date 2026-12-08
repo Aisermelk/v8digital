@@ -37,6 +37,20 @@
     .campaign-media { margin-bottom: 16px; }
     .campaign-cta { min-height: 48px; }
     .campaign-note { margin: 10px 0 0; font-size: 14px; }
+    .campaign-analysis { max-width: 48ch; }
+
+    .campaign-followup {
+      border-top: 1px solid var(--line);
+      padding-block: clamp(24px, 5vw, 54px);
+    }
+    .campaign-followup .campaign-grid { align-items: start; }
+    .campaign-followup h2 { max-width: 19ch; font-size: clamp(28px, 4vw, 42px); }
+    .campaign-followup p { max-width: 50ch; margin-bottom: 0; }
+    .campaign-steps { margin: 0 0 18px; padding-left: 1.25em; }
+    .campaign-steps li { padding: 0 0 10px 4px; }
+    .campaign-steps li + li { border-top: 1px solid var(--line); padding-top: 10px; }
+    .campaign-steps li::marker { color: var(--gold); }
+    .campaign-steps strong { display: block; }
 
     .campaign-scope { border-top: 3px solid var(--gold); }
     .campaign-scope h2 { font-size: clamp(26px, 3vw, 34px); }
@@ -66,17 +80,17 @@
     </div>
   </header>
 
-  <main id="oferta">
+  <main id="oferta" tabindex="-1">
     <section class="campaign-hero">
       <div class="wrap campaign-grid">
         <div>
           <p class="eyebrow">Gestão de Google Ads</p>
-          <h1>Alcance quem já <em>procura pelo seu serviço no Google.</em></h1>
-          <p class="lead">A Gypsy Digital planeja, cria e otimiza suas campanhas para alcançar pessoas que buscam o que seu negócio oferece.</p>
+          <h1>Apareça no Google <em>quando buscam pelo seu serviço.</em></h1>
+          <p class="lead">A Gypsy Digital cuida das suas campanhas de busca, com anúncios voltados à região que você atende e relatórios semanais.</p>
           <p class="campaign-offer"><strong>R$ 400</strong>/mês pela gestão</p>
-          <p class="muted campaign-media">O investimento em anúncios é pago à parte.</p>
-          <a class="btn campaign-cta" data-v8="contact.whatsapp" target="_blank" rel="noopener noreferrer">Pedir análise gratuita no WhatsApp</a>
-          <p class="muted campaign-note">Contratação mensal, sem fidelidade.</p>
+          <p class="muted campaign-media">Verba de anúncios paga à parte. Contratação sem fidelidade.</p>
+          <a id="whatsapp-analise" class="btn campaign-cta" data-v8="contact.whatsapp" target="_blank" rel="noopener noreferrer" aria-describedby="analise-gratuita">Pedir análise gratuita no WhatsApp</a>
+          <p id="analise-gratuita" class="muted campaign-note campaign-analysis">Conte o que você oferece e onde atende. Você recebe uma orientação inicial sobre palavras-chave, região e orçamento para anunciar.</p>
         </div>
 
         <section class="panel campaign-scope" aria-labelledby="escopo">
@@ -92,6 +106,21 @@
       </div>
     </section>
 
+    <section class="campaign-followup" aria-labelledby="acompanhamento">
+      <div class="wrap campaign-grid">
+        <div>
+          <h2 id="acompanhamento">Quem cuida da sua campanha</h2>
+          <p class="muted">Sou <strong>Aiser Melquisedec</strong>, fundador e gestor de tráfego da Gypsy Digital. Eu acompanho as campanhas e explico o que foi ajustado nos relatórios semanais.</p>
+        </div>
+        <div>
+          <ol class="campaign-steps">
+            <li><strong>Contratação mensal.</strong> Pague via Pix ou cartão e cancele a qualquer momento.</li>
+            <li><strong>Início da gestão.</strong> O trabalho começa em até 48 horas após o pagamento e o recebimento dos acessos e materiais necessários. A veiculação depende da análise do Google.</li>
+          </ol>
+          <a id="whatsapp-acompanhamento" class="btn campaign-cta" data-v8="contact.whatsapp" target="_blank" rel="noopener noreferrer">Pedir análise gratuita no WhatsApp</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -101,6 +130,31 @@
     </div>
   </footer>
 
+  <script>
+    (() => {
+      const message = "Olá! Quero uma análise gratuita de Google Ads. Meu negócio é: ___; atendo em: ___.";
+      const links = document.querySelectorAll('.campaign-cta[data-v8="contact.whatsapp"]');
+
+      function prepareWhatsApp(link) {
+        if (!link.hasAttribute("href")) return;
+
+        const url = new URL(link.href);
+        if (url.origin !== "https://wa.me" || url.searchParams.has("text")) return;
+
+        url.searchParams.set("text", message);
+        link.href = url.href;
+      }
+
+      const observer = new MutationObserver((changes) => {
+        changes.forEach(({ target }) => prepareWhatsApp(target));
+      });
+
+      links.forEach((link) => {
+        prepareWhatsApp(link);
+        observer.observe(link, { attributes: true, attributeFilter: ["href"] });
+      });
+    })();
+  </script>
   <script src="/js/v8-loader.js" data-project-id="53eaf1a2-a2f6-4ad0-8817-95f3ee8e1e1b" data-api-url="https://v8adminuniversal.aisermelk.workers.dev"></script>
 </body>
 </html>
