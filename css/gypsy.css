@@ -171,7 +171,7 @@ footer p{margin:0;font-size:14px}
   .hero .lead { font-size: 17px; }
 }
 
-/* The equal side columns keep the links centered when Instagram is unavailable. */
+/* The equal side columns keep the links centered when contact links are unavailable. */
 html { scroll-padding-top: 124px; }
 
 .site-header {
@@ -184,19 +184,20 @@ html { scroll-padding-top: 124px; }
 .site-header .nav {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  grid-template-areas: "brand menu instagram";
+  grid-template-areas: "brand menu socials";
   align-items: center;
   padding: 8px 20px;
-  border: 1px solid var(--line);
+  border: 1px solid rgb(255 255 255 / 13%);
   border-radius: 16px;
-  background: var(--panel);
-  box-shadow: 0 8px 22px rgb(0 0 0 / 30%);
+  background: rgb(10 10 10 / 44%);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 18%);
 }
 
 .site-header .brand { grid-area: brand; justify-self: start; }
 .site-header .brand img { width: clamp(100px, 13vw, 155px); }
 .site-header nav { grid-area: menu; justify-content: center; }
-.nav-instagram { grid-area: instagram; justify-self: end; }
+.nav-socials { grid-area: socials; justify-self: end; display: flex; gap: 6px; }
 
 .icon-link {
   display: inline-grid;
@@ -215,34 +216,17 @@ html { scroll-padding-top: 124px; }
 .contact-panel { padding: clamp(24px, 5vw, 52px); text-align: center; }
 .contact-panel .contact-hours { margin: 14px 0 0; }
 
-.whatsapp-float {
-  position: fixed;
-  z-index: 6;
-  right: max(18px, env(safe-area-inset-right));
-  bottom: calc(18px + env(safe-area-inset-bottom));
-  width: 58px;
-  height: 58px;
-  background: #25d366;
-  border-color: #25d366;
-  color: #101510;
-  box-shadow: 0 4px 20px rgb(0 0 0 / 45%);
-}
-
-.whatsapp-float:hover { background: #64e696; border-color: #64e696; }
-.whatsapp-float svg { width: 30px; height: 30px; }
-body:has(.whatsapp-float[href]) { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
 .skip-link { position: fixed; z-index: 7; }
 
 @media (max-width: 570px) {
   html { scroll-padding-top: 145px; }
   .site-header { top: 8px; }
   .site-header .nav {
-    grid-template-columns: 44px minmax(0, 1fr) 44px;
-    grid-template-areas: ". brand instagram" "menu menu menu";
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "brand socials" "menu menu";
     gap: 0 8px;
     padding: 8px 12px 2px;
   }
-  .site-header .brand { justify-self: center; }
   .site-header .brand img { width: 118px; }
   .site-header nav { gap: 18px; }
 }
