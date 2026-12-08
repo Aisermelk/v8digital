@@ -1,4 +1,14 @@
-:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--text:#f1f1f1;--muted:#b9b9b9;--gold:#d4b778;--line:#373737}
+:root {
+  color-scheme: dark;
+  --bg: #100d0a;
+  --panel: #1b1510;
+  --text: #f5f1eb;
+  --muted: #c8bdb0;
+  --gold: #f4ba61;
+  --gold-hover: #ffd28d;
+  --on-gold: #201408;
+  --line: #493726;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:25px}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -25,12 +35,12 @@ p{margin:0 0 18px}
 .hero-price{margin:25px 0;font-size:18px}
 .hero-price strong{font-size:35px;color:var(--gold)}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;background:var(--gold);color:#101010;text-decoration:none;font-weight:750;border:1px solid var(--gold);border-radius:8px;cursor:pointer;font:inherit;font-weight:750;text-align:center}
-.btn:hover{background:#ebd19c}
-.secondary{background:transparent;color:var(--text);border-color:#666}
-.secondary:hover{background:#282828}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 20px;background:var(--gold);color:var(--on-gold);text-decoration:none;font-weight:750;border:1px solid var(--gold);border-radius:8px;cursor:pointer;font:inherit;font-weight:750;text-align:center}
+.btn:hover{background:var(--gold-hover)}
+.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+.secondary:hover{background:#302216;border-color:var(--gold)}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px}
-.band{border-block:1px solid var(--line);background:#151515}
+.band{border-block:1px solid var(--line);background:#1a130e}
 .highlights{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:26px 0}
 .highlights div{display:flex;flex-direction:column}
 .highlights b{font-size:20px;color:var(--gold)}
@@ -68,12 +78,6 @@ footer p{margin:0;font-size:14px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .brand{display:inline-flex;align-items:center}
 .brand img{display:block;width:182px;height:auto}
-:root {
-  --bg: #090909;
-  --panel: #161616;
-  --line: #343434;
-  --gold: #d9be84;
-}
 
 .skip-link {
   position: absolute;
@@ -196,9 +200,9 @@ html { scroll-padding-top: 124px; }
   grid-template-areas: "brand menu socials";
   align-items: center;
   padding: 8px 20px;
-  border: 1px solid rgb(255 255 255 / 13%);
+  border: 1px solid rgb(244 186 97 / 22%);
   border-radius: 16px;
-  background: rgb(10 10 10 / 44%);
+  background: rgb(17 12 8 / 48%);
   backdrop-filter: blur(16px);
   box-shadow: 0 6px 18px rgb(0 0 0 / 18%);
 }
