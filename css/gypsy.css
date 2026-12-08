@@ -94,6 +94,9 @@ footer p{margin:0;font-size:14px}
 .hero-grid { grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); }
 .hero-price { margin-block: 18px 22px; }
 .hero .muted { margin-bottom: 0; }
+.hero-proof { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
+.hero-proof strong { color: var(--gold); }
+.hero-proof a { text-underline-offset: 3px; }
 .hero-panel {
   overflow: hidden;
   border: 1px solid var(--line);
